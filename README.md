@@ -214,6 +214,8 @@ Variáveis de ambiente definidas no `docker-compose.yml`, sem necessidade de rec
 | Variável | Padrão | Descrição |
 |---|---|---|
 | `REPLICATION_FACTOR` | 2 | Número de réplicas por bloco |
+| `WRITE_LEASE_S` | 300 | Duração da lease de escrita, em segundos |
+| `ALLOW_PARTIAL_WRITES` | `true` | Permite completar arquivos abaixo do fator desejado para reparo posterior |
 | `MAX_DISK_USAGE` | 0.90 | Disco acima dessa fração de uso não recebe novas réplicas |
 | `SCRUB_INTERVAL` | 300 | Intervalo da verificação de integridade nos nós (segundos) |
 | `LOG_LEVEL` | INFO | Nível de log |

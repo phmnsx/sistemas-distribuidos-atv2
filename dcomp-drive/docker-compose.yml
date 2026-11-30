@@ -13,6 +13,12 @@ services:
     volumes:
       - ./zoo/data:/data
       - ./zoo/datalog:/datalog
+    healthcheck:
+      test: ["CMD-SHELL", "zkServer.sh status >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
 
   #DB para os metadados
   postgres:
@@ -40,7 +46,7 @@ services:
       postgres:
         condition: service_healthy
       zookeeper:
-        condition: service_started
+        condition: service_healthy
     environment:
       ZK_HOSTS: zookeeper:2181
       DB_HOST: postgres
@@ -48,11 +54,20 @@ services:
       DB_NAME: dfs_metadata
       DB_USER: postgre
       DB_PASSWORD: postgre
+      WRITE_LEASE_S: "${WRITE_LEASE_S:-300}"
+      ALLOW_PARTIAL_WRITES: "${ALLOW_PARTIAL_WRITES:-true}"
       SUSPECT_AFTER_S: "86400"
       DEAD_AFTER_S: "172800"
       MAX_DISK_USAGE: "0.9"
     ports:
       - "5000:5000"
+    healthcheck:
+      # Liveness only: a healthy standby intentionally has no RPC listener.
+      test: ["CMD", "python", "-c", "import pathlib,sys; sys.exit(0 if b'src.controller.controller_server' in pathlib.Path('/proc/1/cmdline').read_bytes() else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
 
   controller2:
     build: .
@@ -63,7 +78,7 @@ services:
       postgres:
         condition: service_healthy
       zookeeper:
-        condition: service_started
+        condition: service_healthy
     environment:
       ZK_HOSTS: zookeeper:2181
       DB_HOST: postgres
@@ -71,11 +86,19 @@ services:
       DB_NAME: dfs_metadata
       DB_USER: postgre
       DB_PASSWORD: postgre
+      WRITE_LEASE_S: "${WRITE_LEASE_S:-300}"
+      ALLOW_PARTIAL_WRITES: "${ALLOW_PARTIAL_WRITES:-true}"
       SUSPECT_AFTER_S: "86400"
       DEAD_AFTER_S: "172800"
       MAX_DISK_USAGE: "0.9"
     ports:
       - "5001:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib,sys; sys.exit(0 if b'src.controller.controller_server' in pathlib.Path('/proc/1/cmdline').read_bytes() else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
 
   storage-node-1:
     build: .
@@ -83,13 +106,21 @@ services:
     user: "0:0"
     command: python -m src.storage.integrity_node --id node1 --host storage-node-1 --port 5555 --storage-path /data_blocks
     depends_on:
-      - zookeeper
+      zookeeper:
+        condition: service_healthy
     environment:
       ZK_HOSTS: zookeeper:2181
+      CONTROLLER_ADDRS: "tcp://controller:5000,tcp://controller2:5000"
     volumes:
       - ./data/node1:/data_blocks:Z
     ports:
       - "5555:5555"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5555), timeout=2).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   storage-node-2:
     build: .
@@ -97,13 +128,21 @@ services:
     user: "0:0"
     command: python -m src.storage.integrity_node --id node2 --host storage-node-2 --port 5556 --storage-path /data_blocks   
     depends_on:
-      - zookeeper
+      zookeeper:
+        condition: service_healthy
     environment:
       ZK_HOSTS: zookeeper:2181
+      CONTROLLER_ADDRS: "tcp://controller:5000,tcp://controller2:5000"
     volumes:
       - ./data/node2:/data_blocks:Z
     ports:
       - "5556:5556"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5556), timeout=2).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   storage-node-3:
     build: .
@@ -111,13 +150,21 @@ services:
     user: "0:0"
     command: python -m src.storage.integrity_node --id node3 --host storage-node-3 --port 5557 --storage-path /data_blocks
     depends_on:
-      - zookeeper
+      zookeeper:
+        condition: service_healthy
     environment:
       ZK_HOSTS: zookeeper:2181
+      CONTROLLER_ADDRS: "tcp://controller:5000,tcp://controller2:5000"
     volumes:
       - ./data/node3:/data_blocks:Z
     ports:
       - "5557:5557"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5557), timeout=2).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   storage-node-4:
     build: .
@@ -125,13 +172,21 @@ services:
     user: "0:0"
     command: python -m src.storage.integrity_node --id node4 --host storage-node-4 --port 5558 --storage-path /data_blocks
     depends_on:
-      - zookeeper
+      zookeeper:
+        condition: service_healthy
     environment:
       ZK_HOSTS: zookeeper:2181
+      CONTROLLER_ADDRS: "tcp://controller:5000,tcp://controller2:5000"
     volumes:
       - ./data/node4:/data_blocks:Z
     ports:
       - "5558:5558"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5558), timeout=2).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   storage-node-5:
     build: .
@@ -139,13 +194,21 @@ services:
     user: "0:0"
     command: python -m src.storage.integrity_node --id node5 --host storage-node-5 --port 5559 --storage-path /data_blocks
     depends_on:
-      - zookeeper
+      zookeeper:
+        condition: service_healthy
     environment:
       ZK_HOSTS: zookeeper:2181
+      CONTROLLER_ADDRS: "tcp://controller:5000,tcp://controller2:5000"
     volumes:
       - ./data/node5:/data_blocks:Z
     ports:
       - "5559:5559"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5559), timeout=2).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
 volumes:
   pg_data:
