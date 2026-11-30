@@ -27,7 +27,7 @@ Escopo rastreado a partir de `SPEC_TESTES_DISTRIBUIDOS.md`. Status marcado somen
 
 ## Execução verificada
 
-- [x] Testes unitários/in-process: `65 passed`; 58 ignorados por dependência/configuração de PostgreSQL e 2 testes distribuídos ignorados sem opt-in.
+- [x] Suíte regular: `123 passed, 2 skipped`; os dois ignorados são testes distribuídos opt-in.
 - [x] Testes Compose reais: `2 passed` (cenário integrado/resiliência + soak curto), executados com `RUN_DISTRIBUTED_TESTS=1`.
 - [x] Relatório atualizado com comandos, resultados, skips e limitações.
 

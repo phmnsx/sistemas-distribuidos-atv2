@@ -75,8 +75,8 @@ Execução feita com Docker Engine 29.9.2, Docker Compose 5.7.0 e Python 3.12.15
 
 | Comando | Resultado | Interpretação |
 |---|---|---|
-| `RUN_DISTRIBUTED_TESTS=1 DFS_SOAK_DURATION_S=10 python -m pytest -m distributed -q` | **2 passed, 123 deselected** em 244,15 s | Passaram os cenários integrados e o soak curto. A integração registrou 3 transferências concorrentes (p50 0,276 s, máximo 0,278 s). O soak de 10 s concluiu 6 ciclos, 0 falhas, latência p50 1,701 s e p95 1,712 s. |
-| `python -m pytest -q` | **65 passed, 60 skipped** em 9,16 s | Testes unitários/in-process e configuração passaram. Dos ignorados, 58 dependem de PostgreSQL/configuração de teste e 2 são os testes distribuídos opt-in; nenhum deles foi contado como aprovado. |
+| `RUN_DISTRIBUTED_TESTS=1 DFS_SOAK_DURATION_S=10 python -m pytest -m distributed -q` | **2 passed, 123 deselected** em 251,64 s | Passaram os cenários integrados e o soak curto. A integração registrou 3 transferências concorrentes; consulte `saida_teste.txt` para a saída completa. |
+| `python -m pytest -q` | **123 passed, 2 skipped** em 31,74 s | Todos os testes executáveis passaram. Os dois ignorados são os casos distribuídos opt-in, pois este comando foi executado sem `RUN_DISTRIBUTED_TESTS=1`. |
 
 Durante a implementação houve execuções intermediárias interrompidas/falhas no harness e no cache de build. Elas não foram contabilizadas. A última execução limpa passou e confirmou a limpeza do projeto descartável.
 

@@ -1,0 +1,14 @@
+Execução: testes distribuídos
+Comando: RUN_DISTRIBUTED_TESTS=1 DFS_SOAK_DURATION_S=10 python -m pytest -m distributed -q
+Data: 2026-11-30
+..                                                                       [100%]
+2 passed, 123 deselected in 251.64s (0:04:11)
+
+Execução: suíte regular
+
+Comando: python -m pytest -q
+...........................ss........................................... [ 57%]
+.....................................................                    [100%]
+123 passed, 2 skipped in 31.74s
+
+Resumo dos códigos de saída: distribuídos=0 suíte=0
