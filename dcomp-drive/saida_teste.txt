@@ -16,11 +16,12 @@ tests/test_distributed_compose.py::test_distributed_soak PASSED          [100%]
 <class 'PermissionError'>: [Errno 1] Operation not permitted: '/tmp/pytest-of-ysraeljs/garbage-1f7de8ee-a26d-47ed-9842-c2d4845d98e0/distributed-compose0/dfs-it-23a9ed85ac/storage-node-2'
   warnings.warn(
 
-Execução: suíte regular, detalhada por caso
 
+Execução: suíte regular, detalhada por caso
 Comando: python -m pytest -v
+
 ============================= test session starts ==============================
-platform linux -- Python 3.12.15, pytest-8.1.1, pluggy-1.7.0 -- /tmp/dfs-test-venv/bin/python
+platform linux -- Python 3.12.15, pytest-8.1.1, pluggy-1.7.0 -- /usr/bin/python
 cachedir: .pytest_cache
 rootdir: /home/ysraeljs/Área de trabalho/projetos/sistemas-distribuidos-atv2/dcomp-drive
 configfile: pytest.ini
@@ -152,9 +153,9 @@ tests/test_replication.py::test_zmq_copy_speaks_the_node_protocol PASSED [ 98%]
 tests/test_replication.py::test_dead_node_is_replaced_and_every_block_is_readable PASSED [ 99%]
 tests/test_replication.py::test_corrupted_block_is_healed_end_to_end PASSED [100%]
 
-======================= 123 passed, 2 skipped in 31.26s ========================
-/tmp/dfs-test-venv/lib64/python3.12/site-packages/_pytest/pathlib.py:104: PytestWarning: (rm_rf) unknown function <built-in function scandir> when removing /tmp/pytest-of-ysraeljs/garbage-812d756b-cab3-44d2-9b72-80dadce619a2/distributed-compose0/dfs-it-23a9ed85ac/storage-node-2:
-<class 'PermissionError'>: [Errno 1] Operation not permitted: '/tmp/pytest-of-ysraeljs/garbage-812d756b-cab3-44d2-9b72-80dadce619a2/distributed-compose0/dfs-it-23a9ed85ac/storage-node-2'
+======================= 123 passed, 2 skipped in 30.92s ========================
+/home/ysraeljs/.local/lib/python3.12/site-packages/_pytest/pathlib.py:104: PytestWarning: (rm_rf) unknown function <built-in function scandir> when removing /tmp/pytest-of-ysraeljs/garbage-1d3d60b8-e49f-462e-a7c7-a3e78faf4842/distributed-compose0/dfs-it-23a9ed85ac/storage-node-2:
+<class 'PermissionError'>: [Errno 1] Operation not permitted: '/tmp/pytest-of-ysraeljs/garbage-1d3d60b8-e49f-462e-a7c7-a3e78faf4842/distributed-compose0/dfs-it-23a9ed85ac/storage-node-2'
   warnings.warn(
 
-Códigos de saída: distribuídos=0 suíte_regular=0
+Código de saída da suíte regular: 0
