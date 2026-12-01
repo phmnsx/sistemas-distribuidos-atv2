@@ -1,0 +1,161 @@
+Execução: testes distribuídos, detalhada por caso
+Comando: RUN_DISTRIBUTED_TESTS=1 DFS_SOAK_DURATION_S=10 python -m pytest -m distributed -v
+Data: 2026-11-30
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.1.1, pluggy-1.7.0 -- /tmp/dfs-test-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ysraeljs/Área de trabalho/projetos/sistemas-distribuidos-atv2/dcomp-drive
+configfile: pytest.ini
+collecting ... collected 125 items / 123 deselected / 2 selected
+
+tests/test_distributed_compose.py::test_compose_integration_and_node_recovery PASSED [ 50%]
+tests/test_distributed_compose.py::test_distributed_soak PASSED          [100%]
+
+================ 2 passed, 123 deselected in 255.13s (0:04:15) =================
+/tmp/dfs-test-venv/lib64/python3.12/site-packages/_pytest/pathlib.py:104: PytestWarning: (rm_rf) unknown function <built-in function scandir> when removing /tmp/pytest-of-ysraeljs/garbage-1f7de8ee-a26d-47ed-9842-c2d4845d98e0/distributed-compose0/dfs-it-23a9ed85ac/storage-node-2:
+<class 'PermissionError'>: [Errno 1] Operation not permitted: '/tmp/pytest-of-ysraeljs/garbage-1f7de8ee-a26d-47ed-9842-c2d4845d98e0/distributed-compose0/dfs-it-23a9ed85ac/storage-node-2'
+  warnings.warn(
+
+
+Execução: suíte regular, detalhada por caso
+Comando: python -m pytest -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.1.1, pluggy-1.7.0 -- /usr/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ysraeljs/Área de trabalho/projetos/sistemas-distribuidos-atv2/dcomp-drive
+configfile: pytest.ini
+collecting ... collected 125 items
+
+tests/test_cli.py::test_directory_commands PASSED                        [  0%]
+tests/test_cli.py::test_mv_renames_and_stat_shows_replication PASSED     [  1%]
+tests/test_cli.py::test_errors_exit_with_code_1 PASSED                   [  2%]
+tests/test_cli.py::test_status_command_prints_nodes_files_and_replication PASSED [  3%]
+tests/test_client.py::test_crypto_roundtrip_and_hash PASSED              [  4%]
+tests/test_client.py::test_crypto_corrupted_block_detection PASSED       [  4%]
+tests/test_client.py::test_pipeline_put_and_get_with_failover PASSED     [  5%]
+tests/test_config.py::test_runtime_write_policy_environment PASSED       [  6%]
+tests/test_config.py::test_boolean_environment_accepts_true_values[1] PASSED [  7%]
+tests/test_config.py::test_boolean_environment_accepts_true_values[true] PASSED [  8%]
+tests/test_config.py::test_boolean_environment_accepts_true_values[yes] PASSED [  8%]
+tests/test_config.py::test_boolean_environment_accepts_true_values[on] PASSED [  9%]
+tests/test_config.py::test_boolean_environment_accepts_false_values[0] PASSED [ 10%]
+tests/test_config.py::test_boolean_environment_accepts_false_values[false] PASSED [ 11%]
+tests/test_config.py::test_boolean_environment_accepts_false_values[no] PASSED [ 12%]
+tests/test_config.py::test_boolean_environment_accepts_false_values[off] PASSED [ 12%]
+tests/test_config.py::test_invalid_boolean_environment_is_rejected PASSED [ 13%]
+tests/test_config.py::test_write_lease_must_be_positive PASSED           [ 14%]
+tests/test_controller_server.py::test_ping PASSED                        [ 15%]
+tests/test_controller_server.py::test_reply_keeps_req_id PASSED          [ 16%]
+tests/test_controller_server.py::test_unknown_action PASSED              [ 16%]
+tests/test_controller_server.py::test_client_actions_are_not_implemented_stubs PASSED [ 17%]
+tests/test_controller_server.py::test_invalid_json PASSED                [ 18%]
+tests/test_controller_server.py::test_heartbeat_known_and_unknown_node PASSED [ 19%]
+tests/test_controller_server.py::test_status_lists_nodes PASSED          [ 20%]
+tests/test_controller_server.py::test_register_custom_handler_and_request_error PASSED [ 20%]
+tests/test_controller_server.py::test_handler_bug_does_not_kill_server PASSED [ 21%]
+tests/test_distributed_compose.py::test_compose_integration_and_node_recovery SKIPPED [ 22%]
+tests/test_distributed_compose.py::test_distributed_soak SKIPPED (at...) [ 23%]
+tests/test_end_to_end.py::test_put_get_roundtrip_with_replication PASSED [ 24%]
+tests/test_end_to_end.py::test_ls_and_rm PASSED                          [ 24%]
+tests/test_end_to_end.py::test_get_survives_a_dead_node PASSED           [ 25%]
+tests/test_end_to_end.py::test_corrupted_replica_is_skipped_and_reported PASSED [ 26%]
+tests/test_end_to_end.py::test_failed_put_is_aborted_and_can_be_retried PASSED [ 27%]
+tests/test_handlers.py::test_put_then_get_metadata_roundtrip PASSED      [ 28%]
+tests/test_handlers.py::test_allocate_returns_distinct_nodes PASSED      [ 28%]
+tests/test_handlers.py::test_file_is_invisible_until_finish PASSED       [ 29%]
+tests/test_handlers.py::test_list_dir_shows_files_and_dirs PASSED        [ 30%]
+tests/test_handlers.py::test_put_over_existing_file_is_refused PASSED    [ 31%]
+tests/test_handlers.py::test_second_writer_gets_busy_until_lease_expires PASSED [ 32%]
+tests/test_handlers.py::test_expired_lease_blocks_further_writes PASSED  [ 32%]
+tests/test_handlers.py::test_concurrent_writers_only_one_wins PASSED     [ 33%]
+tests/test_handlers.py::test_under_replicated_when_only_one_node PASSED  [ 34%]
+tests/test_handlers.py::test_strict_policy_rejects_when_not_enough_nodes PASSED [ 35%]
+tests/test_handlers.py::test_no_nodes_available PASSED                   [ 36%]
+tests/test_handlers.py::test_commit_with_unallocated_node_is_refused PASSED [ 36%]
+tests/test_handlers.py::test_finish_fails_with_missing_block_index PASSED [ 37%]
+tests/test_handlers.py::test_finish_fails_with_uncommitted_block_and_wrong_hash PASSED [ 38%]
+tests/test_handlers.py::test_empty_file_can_be_written PASSED            [ 39%]
+tests/test_handlers.py::test_get_metadata_skips_dead_nodes PASSED        [ 40%]
+tests/test_handlers.py::test_stat_reports_replication_state PASSED       [ 40%]
+tests/test_handlers.py::test_report_corruption_drops_the_replica PASSED  [ 41%]
+tests/test_handlers.py::test_delete_file_queues_replicas_for_gc PASSED   [ 42%]
+tests/test_handlers.py::test_mkdir_rmdir PASSED                          [ 43%]
+tests/test_handlers.py::test_move_file_and_directory PASSED              [ 44%]
+tests/test_handlers.py::test_move_rejects_existing_destination_and_cycles PASSED [ 44%]
+tests/test_handlers.py::test_bad_paths_are_rejected[sem-barra] PASSED    [ 45%]
+tests/test_handlers.py::test_bad_paths_are_rejected[/a/../b] PASSED      [ 46%]
+tests/test_handlers.py::test_bad_paths_are_rejected[/a/./b] PASSED       [ 47%]
+tests/test_handlers.py::test_bad_paths_are_rejected[] PASSED             [ 48%]
+tests/test_handlers.py::test_bad_paths_are_rejected[None] PASSED         [ 48%]
+tests/test_handlers.py::test_bad_paths_are_rejected[5] PASSED            [ 49%]
+tests/test_handlers.py::test_missing_fields_are_rejected PASSED          [ 50%]
+tests/test_handlers.py::test_abort_write_frees_the_path_and_queues_gc PASSED [ 51%]
+tests/test_handlers.py::test_abort_is_refused_for_a_completed_file PASSED [ 52%]
+tests/test_handlers.py::test_no_nodes_message_explains_disk_usage PASSED [ 52%]
+tests/test_handlers.py::test_usage_limit_can_be_changed_by_environment PASSED [ 53%]
+tests/test_handlers.py::test_status_reports_nodes_files_and_replication PASSED [ 54%]
+tests/test_handlers.py::test_status_counts_files_by_replication_state PASSED [ 55%]
+tests/test_handlers.py::test_status_shows_draining_and_replicator PASSED [ 56%]
+tests/test_integrity.py::test_roundtrip_writes_meta_next_to_block PASSED [ 56%]
+tests/test_integrity.py::test_read_of_corrupted_block_is_refused_and_quarantined PASSED [ 57%]
+tests/test_integrity.py::test_scrub_finds_only_the_corrupted_block PASSED [ 58%]
+tests/test_integrity.py::test_wrong_hash_leaves_no_meta_behind PASSED    [ 59%]
+tests/test_integrity.py::test_cleanup_removes_interrupted_writes PASSED  [ 60%]
+tests/test_integrity.py::test_copy_block_between_nodes PASSED            [ 60%]
+tests/test_integrity.py::test_copy_block_fails_when_source_block_does_not_exist PASSED [ 61%]
+tests/test_integrity.py::test_copy_block_rejects_corrupted_source PASSED [ 62%]
+tests/test_placement.py::test_chooses_distinct_machines_with_most_free_space PASSED [ 63%]
+tests/test_placement.py::test_two_nodes_on_same_machine_count_as_one PASSED [ 64%]
+tests/test_placement.py::test_ignores_unavailable_nodes[kwargs0] PASSED  [ 64%]
+tests/test_placement.py::test_ignores_unavailable_nodes[kwargs1] PASSED  [ 65%]
+tests/test_placement.py::test_ignores_unavailable_nodes[kwargs2] PASSED  [ 66%]
+tests/test_placement.py::test_disk_above_usage_limit_is_skipped PASSED   [ 67%]
+tests/test_placement.py::test_usage_limit_considers_the_block_itself PASSED [ 68%]
+tests/test_placement.py::test_exclude_nodes_that_already_hold_the_block PASSED [ 68%]
+tests/test_placement.py::test_falls_back_to_distinct_disks_when_machines_are_missing PASSED [ 69%]
+tests/test_placement.py::test_fallback_prefers_a_node_not_used_yet PASSED [ 70%]
+tests/test_placement.py::test_not_enough_destinations_partial_or_error PASSED [ 71%]
+tests/test_placement.py::test_no_nodes_returns_empty_list PASSED         [ 72%]
+tests/test_placement.py::test_result_is_deterministic_on_ties PASSED     [ 72%]
+tests/test_placement.py::test_accepts_the_format_returned_by_registry_get_nodes PASSED [ 73%]
+tests/test_placement.py::test_plain_numbers_as_disks_are_ignored PASSED  [ 74%]
+tests/test_placement.py::test_node_without_disks_is_ignored PASSED       [ 75%]
+tests/test_placement.py::test_invalid_arguments[bad0] PASSED             [ 76%]
+tests/test_placement.py::test_invalid_arguments[bad1] PASSED             [ 76%]
+tests/test_placement.py::test_invalid_arguments[bad2] PASSED             [ 77%]
+tests/test_placement.py::test_invalid_arguments[bad3] PASSED             [ 78%]
+tests/test_placement.py::test_accepts_wrapper_disk_format PASSED         [ 79%]
+tests/test_placement.py::test_wrapper_format_respects_usage_limit PASSED [ 80%]
+tests/test_placement.py::test_disk_names_can_be_text_and_two_disks_are_never_repeated PASSED [ 80%]
+tests/test_placement.py::test_exclude_hosts_blocks_other_nodes_of_the_same_machine PASSED [ 81%]
+tests/test_placement.py::test_accepts_the_wrapper_disco_dataclass_and_its_asdict PASSED [ 82%]
+tests/test_registry_failover.py::test_new_leader_sees_existing_nodes PASSED [ 83%]
+tests/test_registry_failover.py::test_znode_without_disks_is_accepted PASSED [ 84%]
+tests/test_registry_failover.py::test_existing_nodes_notified_once PASSED [ 84%]
+tests/test_registry_failover.py::test_changes_after_start_still_tracked PASSED [ 85%]
+tests/test_registry_failover.py::test_heartbeat_from_node_missed_by_leader PASSED [ 86%]
+tests/test_registry_failover.py::test_db_failure_does_not_block_discovery PASSED [ 87%]
+tests/test_registry_failover.py::test_invalid_znode_does_not_break_other_nodes PASSED [ 88%]
+tests/test_registry_failover.py::test_stopped_registry_ignores_events PASSED [ 88%]
+tests/test_registry_failover.py::test_node_removed_from_zk_stays_dead_even_without_heartbeats PASSED [ 89%]
+tests/test_replication.py::test_node_death_triggers_copy_to_a_new_node PASSED [ 90%]
+tests/test_replication.py::test_blocks_with_fewer_live_replicas_go_first PASSED [ 91%]
+tests/test_replication.py::test_block_without_any_live_replica_is_left_alone PASSED [ 92%]
+tests/test_replication.py::test_failed_copy_is_cleaned_and_retried_after_cooldown PASSED [ 92%]
+tests/test_replication.py::test_corrupted_replica_is_replaced_by_a_healthy_copy PASSED [ 93%]
+tests/test_replication.py::test_no_eligible_node_means_no_copy PASSED    [ 94%]
+tests/test_replication.py::test_copy_with_wrong_size_is_rejected_and_queued_for_gc PASSED [ 95%]
+tests/test_replication.py::test_file_deleted_during_copy_does_not_leave_a_replica PASSED [ 96%]
+tests/test_replication.py::test_stale_pending_replicas_of_complete_files_are_cleared PASSED [ 96%]
+tests/test_replication.py::test_pending_replicas_of_files_being_written_are_kept PASSED [ 97%]
+tests/test_replication.py::test_zmq_copy_speaks_the_node_protocol PASSED [ 98%]
+tests/test_replication.py::test_dead_node_is_replaced_and_every_block_is_readable PASSED [ 99%]
+tests/test_replication.py::test_corrupted_block_is_healed_end_to_end PASSED [100%]
+
+======================= 123 passed, 2 skipped in 30.92s ========================
+/home/ysraeljs/.local/lib/python3.12/site-packages/_pytest/pathlib.py:104: PytestWarning: (rm_rf) unknown function <built-in function scandir> when removing /tmp/pytest-of-ysraeljs/garbage-1d3d60b8-e49f-462e-a7c7-a3e78faf4842/distributed-compose0/dfs-it-23a9ed85ac/storage-node-2:
+<class 'PermissionError'>: [Errno 1] Operation not permitted: '/tmp/pytest-of-ysraeljs/garbage-1d3d60b8-e49f-462e-a7c7-a3e78faf4842/distributed-compose0/dfs-it-23a9ed85ac/storage-node-2'
+  warnings.warn(
+
+Código de saída da suíte regular: 0

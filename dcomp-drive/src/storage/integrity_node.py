@@ -6,6 +6,9 @@ import os
 import signal
 import threading
 import time
+import uuid
+
+import zmq
 
 from src.storage.node import NodeRequestError, StorageNodeServer, parse_args
 
@@ -15,6 +18,7 @@ class IntegrityNode(StorageNodeServer):
         super().__init__(*args, **kwargs)  
         self.scrub_interval = scrub_interval
         self.corrupt_path = self.storage_path / "corrupt"
+        self.controller_addrs = [addr.strip() for addr in os.getenv("CONTROLLER_ADDRS", "").split(",") if addr.strip()]
 
 
     def start(self):
@@ -73,7 +77,8 @@ class IntegrityNode(StorageNodeServer):
             if not self._matches_meta(block_id, data): 
                 self._quarantine(block_id)
                 corrupt.append(block_id)
-                logging.error("Scrubber: bloco %s corrompido, movido para quarentena", block_id)  
+                self._report_corruption(block_id)
+                logging.error("Scrubber: bloco %s corrompido, movido para quarentena", block_id)
         logging.info("Scrubbing concluído: %d verificado(s), %d corrompido(s)", checked, len(corrupt))
         return checked, corrupt
 
@@ -84,6 +89,32 @@ class IntegrityNode(StorageNodeServer):
             except Exception:
                 logging.exception("Falha no scrubbing")
 
+
+    def _report_corruption(self, block_id: str):
+        if not self.controller_addrs:
+            return
+        request = {
+            "req_id": str(uuid.uuid4()), "action": "REPORT_CORRUPTION",
+            "block_id": block_id, "node_id": self.node_id,
+        }
+        for addr in self.controller_addrs:
+            sock = self.context.socket(zmq.DEALER)
+            try:
+                sock.setsockopt(zmq.IDENTITY, str(uuid.uuid4()).encode())
+                sock.setsockopt(zmq.LINGER, 0)
+                sock.setsockopt(zmq.RCVTIMEO, 3000)
+                sock.setsockopt(zmq.SNDTIMEO, 3000)
+                sock.connect(addr)
+                sock.send_multipart([b"", json.dumps(request).encode()])
+                reply = json.loads(sock.recv_multipart()[-1].decode())
+                if reply.get("req_id") == request["req_id"] and reply.get("status") == "ACK":
+                    return
+            except (zmq.ZMQError, ValueError, json.JSONDecodeError):
+                logging.warning("Scrubber: controlador indisponível para reportar bloco %s em %s",
+                                block_id, addr)
+            finally:
+                sock.close()
+        logging.error("Scrubber: nenhum controlador aceitou o reporte de corrupção do bloco %s", block_id)
 
     def _meta_path(self, block_id: str):
         return self.storage_path / f"{block_id}.meta"

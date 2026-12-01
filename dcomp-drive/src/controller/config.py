@@ -25,6 +25,8 @@ class Settings:
     # configuração dos blocos
     replication_factor: int
     block_size: int
+    write_lease_s: int
+    allow_partial_writes: bool
 
     # monitoramento dos nós
     heartbeat_interval: int
@@ -54,6 +56,18 @@ def _get_int(name: str, default: int) -> int:
         )
 
 
+def _get_bool(name: str, default: bool) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    normalized = value.strip().lower()
+    if normalized in {"1", "true", "yes", "on"}:
+        return True
+    if normalized in {"0", "false", "no", "off"}:
+        return False
+    raise ValueError(f"A variável de ambiente {name} deve ser booleana.")
+
+
 def load_settings() -> Settings:
     settings = Settings(
         controller_host=os.getenv("CONTROLLER_HOST", "0.0.0.0"),
@@ -72,6 +86,8 @@ def load_settings() -> Settings:
 
         replication_factor=_get_int("REPLICATION_FACTOR", 2),
         block_size=_get_int("BLOCK_SIZE", 64 * 1024 * 1024),
+        write_lease_s=_get_int("WRITE_LEASE_S", 300),
+        allow_partial_writes=_get_bool("ALLOW_PARTIAL_WRITES", True),
 
         heartbeat_interval=_get_int("HEARTBEAT_INTERVAL", 5),
         heartbeat_timeout=_get_int("HEARTBEAT_TIMEOUT", 15),
@@ -97,6 +113,9 @@ def load_settings() -> Settings:
 
     if settings.block_size < 1:
         raise ValueError("BLOCK_SIZE deve ser maior que zero.")
+
+    if settings.write_lease_s < 1:
+        raise ValueError("WRITE_LEASE_S deve ser maior que zero.")
 
     if settings.node_rpc_timeout < 1:
         raise ValueError("NODE_RPC_TIMEOUT deve ser maior que zero.")

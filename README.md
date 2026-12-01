@@ -196,7 +196,7 @@ Com o ambiente no ar (`docker compose up -d --build`), rode dentro do container.
 docker exec -e TEST_DB_HOST=postgres -e TEST_DB_PORT=5432 dfs-controller python -m pytest
 ```
 
-Resultado esperado: `112 passed`. Os testes usam um schema temporário no PostgreSQL, que é apagado no final, então não afetam os metadados do sistema.
+Resultado esperado: `123 passed, 2 skipped` (os dois testes distribuídos são opt-in). Os testes usam um schema temporário no PostgreSQL, que é apagado no final, então não afetam os metadados do sistema.
 
 Também é possível rodar direto no seu computador, a partir da pasta `dcomp-drive`, com o PostgreSQL do compose no ar:
 
@@ -214,6 +214,8 @@ Variáveis de ambiente definidas no `docker-compose.yml`, sem necessidade de rec
 | Variável | Padrão | Descrição |
 |---|---|---|
 | `REPLICATION_FACTOR` | 2 | Número de réplicas por bloco |
+| `WRITE_LEASE_S` | 300 | Duração da lease de escrita, em segundos |
+| `ALLOW_PARTIAL_WRITES` | `true` | Permite completar arquivos abaixo do fator desejado para reparo posterior |
 | `MAX_DISK_USAGE` | 0.90 | Disco acima dessa fração de uso não recebe novas réplicas |
 | `SCRUB_INTERVAL` | 300 | Intervalo da verificação de integridade nos nós (segundos) |
 | `LOG_LEVEL` | INFO | Nível de log |
